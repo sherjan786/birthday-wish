@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 20th Birthday Eman 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f1b2e;--bg2:#243b63;--bg3:#5b3a7a;--text:#f4f7ff;--muted:#bcc8e2;--gold:#ffd98a;--card:rgba(255,255,255,.12);--line:rgba(255,255,255,.22)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#e8f0ff;--bg2:#d3def8;--bg3:#e6d3f5;--text:#1d2440;--muted:#4a5578;--gold:#9a5b00;--card:rgba(255,255,255,.65);--line:rgba(40,60,120,.25)}}
+:root[data-theme="dark"]{--bg1:#0f1b2e;--bg2:#243b63;--bg3:#5b3a7a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#rain{z-index:0}#conf{z-index:30}
+.box{background:var(--card);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#lock{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
+#lock .box{width:min(90%,380px);padding:34px 24px;position:relative;z-index:2}
+#lock h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:10px 0 6px}
+#lock p{color:var(--muted);font-size:14px;margin-bottom:18px}
+input{width:100%;font:500 22px 'Poppins',sans-serif;letter-spacing:.4em;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:var(--text);outline:0}
+#err{height:18px;color:#ff9aa8;font-size:13px;margin-top:8px}
+button.m{font:500 15px 'Poppins',sans-serif;color:#1d2440;background:linear-gradient(135deg,#ffe6b8,#a8c8ff);border:0;border-radius:99px;padding:13px 28px;margin-top:10px;cursor:pointer}
+button.m:active{transform:scale(.96)}
+#app{display:none;position:fixed;inset:0;z-index:2;padding-top:env(safe-area-inset-top,0px)}
+#track{display:flex;height:calc(100% - 76px - env(safe-area-inset-bottom,0px));transition:transform .55s cubic-bezier(.6,.05,.2,1)}
+.s{flex:none;width:100%;height:100%;overflow-y:auto;display:flex;padding:16px}
+.in{margin:auto;width:min(100%,520px)}
+.tag{letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,10vw,50px);line-height:1.1;margin:12px 0}
+h1 span{display:block;font-style:italic;font-size:1.3em;color:var(--gold)}
+.big{font-size:76px;font-family:'Playfair Display',serif;color:var(--gold);line-height:1}
+.hero{padding:34px 20px}
+#cd{display:flex;gap:8px;justify-content:center;margin-top:18px}
+#cd div{min-width:60px;padding:9px 6px;border:1px solid var(--line);border-radius:14px}
+#cd b{display:block;font-size:21px;font-weight:500}
+#cd small{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc{height:128px;perspective:800px;cursor:pointer}
+.fc div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.f div{transform:rotateY(180deg)}
+.fc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:20px;border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:12.5px;line-height:1.45}
+.fc .a{background:var(--card);font-size:34px}
+.fc .b{background:linear-gradient(135deg,#3d5a99,#7a4c9c);color:#fff;transform:rotateY(180deg)}
+.list{text-align:left;padding:6px 18px;list-style:none;counter-reset:n}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:12px;align-items:center}
+.list li:last-child{border:0}
+.list li:before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1d2440;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.list.b li:before{content:counter(n) ""}
+.cake{font-size:64px;cursor:pointer;display:inline-block}
+.fl{font-size:36px;cursor:pointer;transition:opacity .4s}.fl.off{opacity:.15;filter:grayscale(1)}
+#wish{margin-top:12px;color:var(--gold);min-height:22px;font-size:14px}
+.fin{padding:30px 20px}
+.fin p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.6}
+#nav{position:absolute;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:center;gap:16px}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;cursor:pointer}
+#nav button:disabled{opacity:.3}
+#dots{display:flex;gap:8px}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}
+#dots i.on{background:var(--gold);width:22px;border-radius:8px}
+#dots4{display:flex;gap:14px;justify-content:center;margin:6px 0 4px}
+#dots4 i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);transition:all .2s}
+#dots4 i.f{background:var(--gold)}
+#dots4.sk{animation:sk .4s}
+@keyframes sk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#pad{display:grid;grid-template-columns:repeat(3,64px);gap:14px;justify-content:center;margin-top:14px}
+#pad button{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:400 24px 'Poppins',sans-serif;cursor:pointer}
+#pad button:active{background:var(--gold);color:#1d2440}
+#pad .z{grid-column:2}
+#intro{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.hb{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(42px,14vw,70px);line-height:1.05;background:linear-gradient(90deg,#ffe6b8,#ff9ecb,#a8c8ff,#ffe6b8);background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 4s linear infinite,up 1.2s both}
+@keyframes shn{to{background-position:300% center}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.en{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(54px,18vw,92px);color:var(--gold);animation:up 1.2s .5s both}
+.fr{margin-top:16px;color:var(--muted);letter-spacing:.2em;font-size:12px;text-transform:uppercase;animation:up 1.2s 1s both}
+.fr b{display:block;margin-top:6px;font:italic 600 24px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--text)}
+#intro .m{animation:up 1.2s 1.5s both;margin-top:34px}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><canvas id="conf"></canvas>
+
+<div id="lock"><div class="box">
+  <div class="tag">Khulne mein baqi waqt</div>
+  <div id="cd"></div>
+  <div style="font-size:40px;margin-top:16px">🔐</div>
+  <h2>Eman ke liye</h2>
+  <p>Eman ka PIN 1 January 2027, raat 12 baje se chalega.<br>Hint: paidaish ka saal</p>
+  <div id="dots4"><i></i><i></i><i></i><i></i></div>
+  <div id="err"></div>
+  <div id="pad"></div>
+</div></div>
+
+<div id="intro">
+  <div class="hb">Happy Birthday</div>
+  <div class="en">Eman</div>
+  <div class="fr">Sher Jan ki taraf se<b>20vi Birthday Mubarak 🎉</b></div>
+  <button class="m" id="opn">Aage chalein ✨</button>
+</div>
+
+<div id="app">
+  <div id="track">
+    <div class="s"><div class="in"><section class="box hero">
+      <div class="tag">1 January 2027</div>
+      <div class="big">20</div>
+      <h1>Happy Birthday<span>Eman</span></h1>
+      <p class="sub" style="margin:0">Born 2007 · Aaj aap 20 saal ki ho gayi hain 🎉</p>
+    </section></div></div>
+
+    <div class="s"><div class="in">
+      <h3>Cards kholein 🃏</h3><p class="sub">Har card par tap karein</p>
+      <div class="grid" id="cards"></div>
+    </div></div>
+
+    <div class="s"><div class="in">
+      <h3>20 saal, 20 duaen 🌟</h3><p class="sub">Pehli 10 duaen</p>
+      <ul class="box list" id="d1"></ul>
+    </div></div>
+
+    <div class="s"><div class="in">
+      <h3>Baqi 10 duaen 🤲</h3><p class="sub">Aakhri 10 duaen</p>
+      <ul class="box list" id="d2"></ul>
+    </div></div>
+
+    <div class="s"><div class="in">
+      <h3>Birthday ki rasam 🕯️</h3>
+      <p class="sub">Har mombatti par tap karke bujhayein aur wish karein</p>
+      <div class="cake" id="cake">🎂</div>
+      <div id="flames"></div><div id="wish"></div>
+    </div></div>
+
+    <div class="s"><div class="in"><section class="box fin">
+      <p>Naya saal, nayi umar, nayi manzilein.<br>Allah aapko sehat, kamyabi aur dher saari khushiyan de.</p>
+      <p style="font-size:21px;margin-top:14px;color:var(--gold)">Happy 20th Birthday, Eman! 🥳</p>
+      <p style="font-size:15px;margin-top:16px">Eman, 20vi birthday bohat mubarak ho. Hamesha khush aur kamyab rahein.</p>
+      <p style="font-size:16px;margin-top:10px;color:var(--gold)">— Sher Jan ki taraf se 💐</p>
+      <button class="m" id="boom">Confetti 🎊</button>
+    </section></div></div>
+  </div>
+  <div id="nav"><button id="pv" aria-label="Previous">‹</button><div id="dots"></div><button id="nx" aria-label="Next">›</button></div>
+</div>
+
+<script>
+var rc=document.getElementById('rain'),rx=rc.getContext('2d'),cv=document.getElementById('conf'),x=cv.getContext('2d'),W,H,P=[],R=[];
+function rs(){W=rc.width=cv.width=innerWidth;H=rc.height=cv.height=innerHeight}rs();addEventListener('resize',rs);
+var em=['🌸','❤️','🌷','💖','🌹','💗','🌼','🌺'];
+function drop(top){return{x:Math.random()*W,y:top?-30:Math.random()*H,s:14+Math.random()*18,v:.8+Math.random()*1.6,p:Math.random()*6.28,e:em[Math.floor(Math.random()*em.length)]}}
+for(var i=0;i<34;i++)R.push(drop(false));
+var cols=['#ffd98a','#ff9ecb','#a8c8ff','#fff','#b8f0c8'];
+function burst(n,ox,oy){for(var i=0;i<n;i++){var a=Math.random()*6.28,s=3+Math.random()*7;P.push({x:ox,y:oy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,r:3+Math.random()*4,c:cols[i%5],l:200})}}
+(function loop(){
+  rx.clearRect(0,0,W,H);R.forEach(function(d,i){d.y+=d.v;d.p+=.02;d.x+=Math.sin(d.p)*.6;rx.globalAlpha=.75;rx.font=d.s+'px serif';rx.fillText(d.e,d.x,d.y);if(d.y>H+30)R[i]=drop(true)});
+  x.clearRect(0,0,W,H);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l--;x.fillStyle=p.c;x.globalAlpha=Math.min(1,p.l/60);x.fillRect(p.x,p.y,p.r,p.r*1.6)});
+  requestAnimationFrame(loop)})();
+
+var cur=0,N=6,tr=document.getElementById('track'),dots=document.getElementById('dots'),pv=document.getElementById('pv'),nx=document.getElementById('nx');
+for(var i=0;i<N;i++)dots.appendChild(document.createElement('i'));
+function go(n){cur=Math.max(0,Math.min(N-1,n));tr.style.transform='translateX(-'+cur*100+'%)';[].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});pv.disabled=cur===0;nx.disabled=cur===N-1;if(cur===N-1)burst(120,W/2,H/3)}
+pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
+var sx=null;tr.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+tr.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));sx=null});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+var pin='',d4=document.getElementById('dots4'),pad=document.getElementById('pad'),er=document.getElementById('err');
+['1','2','3','4','5','6','7','8','9','0','⌫'].forEach(function(k){var b=document.createElement('button');b.textContent=k;if(k==='0')b.className='z';b.onclick=function(){key(k)};pad.appendChild(b)});
+function key(k){er.textContent='';if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  [].forEach.call(d4.children,function(d,i){d.className=i<pin.length?'f':''});
+  if(pin.length===4){if(pin==='1409'||(pin==='2007'&&new Date()>=t)){setTimeout(function(){document.getElementById('lock').style.display='none';document.getElementById('intro').style.display='flex';burst(180,W/2,H/3)},250)}
+  else{er.textContent=pin==='2007'?'Abhi waqt nahi hua, 12 baje ka intezar karein ⏳':'PIN ghalat hai, dobara koshish karein';d4.classList.add('sk');setTimeout(function(){d4.classList.remove('sk');pin='';[].forEach.call(d4.children,function(d){d.className=''})},450)}}}
+addEventListener('keydown',function(e){if(document.getElementById('lock').style.display==='none')return;if(/^[0-9]$/.test(e.key))key(e.key);if(e.key==='Backspace')key('⌫')});
+document.getElementById('opn').onclick=function(){document.getElementById('intro').style.display='none';document.getElementById('app').style.display='block';go(0);burst(100,W/2,H/3)};
+
+var cards=[['🎁','Eman, yeh naya saal aapke liye bohat khushiyan lekar aaye.'],['📚','Jo bhi seekhna chahti hain, Allah us mein aasani aur kamyabi de.'],['🌙','Aap ki har jaiz dua qabool ho, aameen.'],['😄','Hamesha muskurati rahein, aapki hansi sab ko achhi lagti hai.'],['🌍','Safar, tajurbe aur naye mauqe aapke liye khulein.'],['💪','Mushkil waqt mein himmat aur sabr aapke saath rahein.'],['🤝','Achhe dost aur sachay log hamesha aapke aas paas rahein.'],['🏆','Jo khwab dekhe hain, un sab ki taabeer mile.']];
+var cc=document.getElementById('cards');
+cards.forEach(function(c){var d=document.createElement('div');d.className='fc';d.innerHTML='<div><span class="a">'+c[0]+'</span><span class="b">'+c[1]+'</span></div>';d.onclick=function(){d.classList.toggle('f')};cc.appendChild(d)});
+
+var duas=['Sehat hamesha achhi rahe','Dil ko sukoon mile','Imaan mazboot rahe','Padhai aur kaam mein kamyabi mile','Rizq mein barkat ho','Walidain ki khidmat ka mauqa mile','Ghar mein khushiyan rahein','Achhe dost naseeb hon','Har mushkil aasan ho','Hamesha izzat aur waqar mile','Dil mein sabr aur shukr rahe','Naye hunar seekhne ka mauqa mile','Safar mein hifazat rahe','Chehre par muskurahat rahe','Naiyat nek rahe','Khwab poore hon','Allah ki rehmat saath rahe','Pareshaniyon se hifazat ho','Zindagi mein tarakki ho','Aane wala har saal pichle se behtar ho'];
+function L(a){return a.map(function(d){return'<li>'+d+'</li>'}).join('')}
+document.getElementById('d1').innerHTML=L(duas.slice(0,10));
+document.getElementById('d2').innerHTML=L(duas.slice(10)).replace(/<li>/g,'<li>');
+document.getElementById('d2').style.counterReset='n 10';
+
+var fl=document.getElementById('flames'),left=5;
+for(var i=0;i<5;i++){var s=document.createElement('span');s.className='fl';s.textContent='🕯️';s.onclick=function(){if(this.classList.contains('off'))return;this.classList.add('off');left--;if(!left){document.getElementById('wish').textContent='Wish ho gayi! Allah qabool kare 🤲';burst(120,W/2,H/2)}else document.getElementById('wish').textContent=left+' baqi hain...'};fl.appendChild(s)}
+document.getElementById('cake').onclick=function(){burst(60,W/2,H/2)};
+document.getElementById('boom').onclick=function(){burst(200,W/2,H/2)};
+
+var t=new Date(2027,0,1),cd=document.getElementById('cd');
+var fired=0;
+function tick(){var d=t-new Date();if(d<=0){cd.innerHTML='<b style="font-size:18px">🎉 12 baj gaye! Ab PIN daalen</b>';if(!fired){fired=1;burst(120,W/2,H/3)}return}
+var v=[[Math.floor(d/864e5),'Din'],[Math.floor(d%864e5/36e5),'Ghante'],[Math.floor(d%36e5/6e4),'Min'],[Math.floor(d%6e4/1e3),'Sec']];
+cd.innerHTML=v.map(function(a){return'<div><b>'+a[0]+'</b><small>'+a[1]+'</small></div>'}).join('')}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
