@@ -3,7 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 20th Birthday Eman 🎂</title><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy 20th Birthday Eman 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe9f4;--bg2:#ffc4de;--pink:#e0338a;--text:#8a1f55;--soft:#a85a82;--card:rgba(255,255,255,.7);--line:rgba(224,51,138,.25);--paper:#fffdf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1030;--bg2:#4a1a52;--pink:#ff7bbb;--text:#ffe3f1;--soft:#e9b3d0;--card:rgba(255,255,255,.1);--line:rgba(255,160,210,.3);--paper:#fff6ec}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2));text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#rain{z-index:0}#conf{z-index:40}
+.btn{font:500 15px 'Poppins',sans-serif;color:#fff;background:linear-gradient(135deg,#f0509c,#d62a80);border:0;border-radius:99px;padding:14px 34px;cursor:pointer;box-shadow:0 8px 22px rgba(224,51,138,.35)}
+.btn:active{transform:scale(.96)}
+.btn.w{background:var(--card);color:var(--pink);border:1px solid var(--line);box-shadow:none}
+h2{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:26px;color:var(--pink)}
+/* lock */
+#lock{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--bg1),var(--bg2));padding-top:env(safe-area-inset-top,0px)}
+#lock .box{width:min(90%,370px);padding:26px 20px;background:var(--card);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:2}
+.tag{letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:var(--soft)}
+#cd{display:flex;gap:8px;justify-content:center;margin-top:12px}
+#cd div{min-width:60px;padding:8px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#cd b{display:block;font-size:21px;font-weight:500;color:var(--pink)}
+#cd small{font-size:10px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+#lock p{color:var(--soft);font-size:13px;margin:6px 0 8px}
+#dots4{display:flex;gap:14px;justify-content:center;margin:6px 0 4px}
+#dots4 i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pink)}
+#dots4 i.f{background:var(--pink)}
+#dots4.sk{animation:sk .4s}
+@keyframes sk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#err{height:18px;color:#d11a5a;font-size:12.5px;margin:4px 0}
+#pad{display:grid;grid-template-columns:repeat(3,62px);gap:12px;justify-content:center}
+#pad button{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:400 23px 'Poppins',sans-serif;cursor:pointer}
+#pad button:active{background:var(--pink);color:#fff}
+#pad .z{grid-column:2}
+.ck{display:inline-block;animation:ckb 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(224,51,138,.3))}
+@keyframes ckb{50%{transform:translateY(-9px) rotate(-5deg) scale(1.05)}}
+/* app */
+#app{display:none;position:fixed;inset:0;z-index:5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#bar{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;z-index:6}
+#bar button{font:500 12px 'Poppins',sans-serif;color:var(--pink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+#bar button:disabled{opacity:.35}
+.sc{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 24px;overflow-y:auto}
+.sc.on{display:flex;animation:fi .7s both}
+@keyframes fi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sc>*{max-width:420px;width:100%}
+.hb{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(38px,12vw,56px);line-height:1.1;color:var(--pink)}
+.nm{font-family:'Dancing Script',cursive;font-size:clamp(64px,20vw,96px);color:var(--text);line-height:1}
+.fr{margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.fr b{display:block;margin-top:4px;font:italic 600 21px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--text)}
+.nx{margin-top:26px;display:none}
+/* balloons */
+#bl{position:relative;height:250px;margin-top:6px}
+.bn{position:absolute;width:64px;height:78px;border-radius:50% 50% 48% 48%;cursor:pointer;animation:fl2 3s ease-in-out infinite;box-shadow:inset -8px -8px 14px rgba(0,0,0,.1),inset 8px 8px 14px rgba(255,255,255,.5)}
+.bn:after{content:'';position:absolute;left:50%;top:100%;width:1px;height:46px;background:var(--soft)}
+.bn.p{animation:pop .35s forwards}
+@keyframes fl2{50%{transform:translateY(-14px)}}
+@keyframes pop{to{transform:scale(1.7);opacity:0}}
+#wd{min-height:96px;font-family:'Dancing Script',cursive;font-size:30px;color:var(--pink);line-height:1.25}
+#wd span{display:block;animation:fi .6s both}
+/* cake */
+.cakeb{position:relative;width:160px;height:160px;margin:46px auto 18px}
+.candle{position:absolute;left:50%;top:22px;width:9px;height:38px;margin-left:-4.5px;background:linear-gradient(#ff9fc0,#e8386d);border-radius:3px}
+.fire{position:absolute;left:50%;top:-4px;margin-left:-8px;width:16px;height:28px;background:radial-gradient(#fff 15%,#ffd76a 45%,#ff8a3d);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:fk .18s infinite alternate;transition:opacity .5s;transform-origin:bottom}
+.fire.off{opacity:0}
+@keyframes fk{to{transform:scale(.88,1.08) rotate(3deg)}}
+.cktop{position:absolute;left:0;right:0;top:58px;height:42px;background:#fff;border-radius:20px 20px 6px 6px;box-shadow:inset 0 -7px 0 #ffcfe3}
+.ckbot{position:absolute;left:8px;right:8px;top:98px;height:46px;background:#6b3a2a;border-radius:0 0 14px 14px}
+.plate{position:absolute;left:-16px;right:-16px;top:138px;height:16px;background:#fff;border-radius:50%;box-shadow:0 5px 10px rgba(0,0,0,.12)}
+/* bouquet */
+#bq{position:relative;height:340px;margin-top:6px}
+#bq .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:120px}
+.bub{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 10px;font-size:11.5px;color:var(--text);box-shadow:0 4px 12px rgba(224,51,138,.15);opacity:0;animation:fi .8s forwards,fl2 4s ease-in-out infinite}
+/* moments */
+#st{position:relative;height:320px;margin:10px auto 6px;width:230px}
+.pc{position:absolute;inset:0;background:#fff;border-radius:14px;padding:12px 12px 0;box-shadow:0 10px 26px rgba(138,31,85,.22);transition:all .5s;cursor:pointer;color:#8a1f55}
+.pc .im{height:225px;border-radius:8px;overflow:hidden}
+.pc b{display:block;margin-top:14px;font:italic 600 19px 'Playfair Display',serif;color:#d62a80}
+/* letter */
+#ppr{background:var(--paper);border-radius:16px;padding:22px 20px;text-align:left;box-shadow:0 10px 26px rgba(138,31,85,.2);min-height:300px;color:#4a2a3a}
+#lt{font-family:'Dancing Script',cursive;font-size:21px;line-height:1.55;white-space:pre-wrap}
+/* gift */
+#gf{font-size:110px;cursor:pointer;animation:gp 1.4s ease-in-out infinite;display:inline-block}
+@keyframes gp{50%{transform:scale(1.12) rotate(4deg)}}
+#fin{display:none}
+#fin .cd2{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 18px;margin-bottom:12px}
+#fin .em{font-size:64px}
+#fin p{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.55;margin-top:10px}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><canvas id="conf"></canvas>
+
+<div id="lock"><div class="box">
+  <div class="tag">Time left to unlock</div>
+  <div id="cd"></div>
+  <div class="ck" style="font-size:54px;margin-top:8px">🎂</div>
+  <p>Eman’s PIN works from midnight, 1 January 2027.<br>Hint: her birth year</p>
+  <div id="dots4"><i></i><i></i><i></i><i></i></div>
+  <div id="err"></div>
+  <div id="pad"></div>
+</div></div>
+
+<div id="app">
+  <div id="bar"><button id="bk">‹ Back</button><button id="pg" disabled></button></div>
+
+  <section class="sc" id="s0"><div>
+    <div class="ck" style="font-size:84px">🎂</div>
+    <div class="hb">Happy Birthday</div>
+    <div class="nm">Eman</div>
+    <div class="fr">From Sher Jan<b>Happy 20th Birthday 🎉</b></div>
+    <button class="btn" style="margin-top:28px" data-next>Let’s begin ✨</button>
+  </div></section>
+
+  <section class="sc" id="s1"><div>
+    <h2>Pop all 4 balloons 🎈</h2>
+    <div id="bl"></div>
+    <div id="wd"></div>
+    <button class="btn nx" data-next>Next</button>
+  </div></section>
+
+  <section class="sc" id="s2"><div>
+    <h2>Blow the candle, Eman</h2>
+    <div class="cakeb"><div class="fire" id="fire"></div><div class="candle"></div><div class="cktop"></div><div class="ckbot"></div><div class="plate"></div></div>
+    <div id="bw" style="min-height:26px;color:var(--pink);font-family:'Dancing Script',cursive;font-size:26px"></div>
+    <button class="btn" id="blow">Blow the candle 🌬️</button>
+    <button class="btn nx" data-next>Next</button>
+  </div></section>
+
+  <section class="sc" id="s3"><div>
+    <h2>Your Rose Bouquet 🌹</h2>
+    <div id="bq"><div class="big">💐</div></div>
+    <button class="btn" data-next>Next</button>
+  </div></section>
+
+  <section class="sc" id="s4"><div>
+    <h2>Some Sweet Moments</h2>
+    <p style="font-size:12px;color:var(--soft)">(Swipe or tap the cards)</p>
+    <div id="st"></div>
+    <button class="btn" data-next>Continue</button>
+  </div></section>
+
+  <section class="sc" id="s5"><div>
+    <h2>A Message From My Heart</h2>
+    <div id="ppr" style="margin:14px 0"><div id="lt"></div></div>
+    <button class="btn nx" data-next>Next</button>
+  </div></section>
+
+  <section class="sc" id="s6"><div>
+    <div id="g1">
+      <h2 style="font-size:30px">One Last Thing...</h2>
+      <p style="color:var(--soft);font-size:13px;margin:6px 0 20px">Tap the gift</p>
+      <div id="gf">🎁</div>
+    </div>
+    <div id="fin">
+      <div class="cd2"><div class="em">🐰🎁🧸</div>
+        <p>Lots of love for you ❤️</p>
+        <p style="font-size:22px;color:var(--pink)">Happy 20th Birthday, Eman! 🥳</p>
+        <p style="font-size:16px">— With love, Sher Jan 💐</p></div>
+      <button class="btn w" id="rp">Watch again</button>
+    </div>
+  </div></section>
+</div>
+
+<script>
+var rc=document.getElementById('rain'),rx=rc.getContext('2d'),cv=document.getElementById('conf'),x=cv.getContext('2d'),W,H,P=[],R=[];
+function rs(){W=rc.width=cv.width=innerWidth;H=rc.height=cv.height=innerHeight}rs();addEventListener('resize',rs);
+var em=['💗','🌸','💖','❤️','🌷','💕','🌹','🌺'];
+function drop(top){return{x:Math.random()*W,y:top?-30:Math.random()*H,s:13+Math.random()*18,v:.7+Math.random()*1.5,p:Math.random()*6.28,e:em[Math.floor(Math.random()*em.length)]}}
+for(var i=0;i<30;i++)R.push(drop(false));
+var cols=['#ff7bbb','#ffd76a','#fff','#c7a6ff','#ff9fc0'];
+function burst(n,ox,oy){for(var i=0;i<n;i++){var a=Math.random()*6.28,s=3+Math.random()*7;P.push({x:ox,y:oy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,r:3+Math.random()*4,c:cols[i%5],l:200})}}
+(function loop(){rx.clearRect(0,0,W,H);R.forEach(function(d,i){d.y+=d.v;d.p+=.02;d.x+=Math.sin(d.p)*.6;rx.globalAlpha=.7;rx.font=d.s+'px serif';rx.fillText(d.e,d.x,d.y);if(d.y>H+30)R[i]=drop(true)});
+x.clearRect(0,0,W,H);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l--;x.fillStyle=p.c;x.globalAlpha=Math.min(1,p.l/60);x.fillRect(p.x,p.y,p.r,p.r*1.6)});requestAnimationFrame(loop)})();
+
+/* lock */
+var t=new Date(2027,0,1),pin='',d4=document.getElementById('dots4'),pad=document.getElementById('pad'),er=document.getElementById('err'),cd=document.getElementById('cd'),fired=0;
+['1','2','3','4','5','6','7','8','9','0','⌫'].forEach(function(k){var b=document.createElement('button');b.textContent=k;if(k==='0')b.className='z';b.onclick=function(){key(k)};pad.appendChild(b)});
+function key(k){er.textContent='';if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  [].forEach.call(d4.children,function(d,i){d.className=i<pin.length?'f':''});
+  if(pin.length===4){if(pin==='1409'||(pin==='2007'&&new Date()>=t)){setTimeout(function(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';show(0);burst(180,W/2,H/3)},250)}
+  else{er.textContent=pin==='2007'?'Not yet! Please wait until midnight ⏳':'Wrong PIN, please try again';d4.classList.add('sk');setTimeout(function(){d4.classList.remove('sk');pin='';[].forEach.call(d4.children,function(d){d.className=''})},450)}}}
+addEventListener('keydown',function(e){if(document.getElementById('lock').style.display==='none')return;if(/^[0-9]$/.test(e.key))key(e.key);if(e.key==='Backspace')key('⌫')});
+function tick(){var d=t-new Date();if(d<=0){cd.innerHTML='<b style="font-size:17px;color:var(--pink)">🎉 It’s midnight! Enter the PIN</b>';if(!fired){fired=1;burst(120,W/2,H/3)}return}
+var v=[[Math.floor(d/864e5),'Days'],[Math.floor(d%864e5/36e5),'Hours'],[Math.floor(d%36e5/6e4),'Min'],[Math.floor(d%6e4/1e3),'Sec']];
+cd.innerHTML=v.map(function(a){return'<div><b>'+a[0]+'</b><small>'+a[1]+'</small></div>'}).join('')}
+tick();setInterval(tick,1000);
+
+/* screens */
+var cur=0,N=7,ss=[].slice.call(document.querySelectorAll('.sc'));
+function show(n){cur=n;ss.forEach(function(s,i){s.classList.toggle('on',i===n)});document.getElementById('bk').disabled=n===0;document.getElementById('pg').textContent=(n+1)+'/'+N;if(n===5)typeLetter()}
+document.getElementById('bk').onclick=function(){if(cur>0)show(cur-1)};
+[].forEach.call(document.querySelectorAll('[data-next]'),function(b){b.onclick=function(){show(cur+1);burst(40,W/2,H/2)}});
+
+/* balloons */
+var bl=document.getElementById('bl'),wd=document.getElementById('wd'),words=['You','are','so','special 💖'],bc=['#7fe0c1','#b79cff','#ff9fc0','#ffd76a'],pops=0,pl=[[8,30],[68,0],[30,130],[78,120]];
+bc.forEach(function(c,i){var b=document.createElement('div');b.className='bn';b.style.cssText='left:'+pl[i][0]+'%;top:'+pl[i][1]+'px;background:radial-gradient(circle at 30% 30%,#fff9,'+c+' 55%);animation-delay:'+i*.4+'s';b.onclick=function(){if(b.classList.contains('p'))return;b.classList.add('p');var s=document.createElement('span');s.textContent=words[pops++];wd.appendChild(s);burst(18,b.getBoundingClientRect().left+30,b.getBoundingClientRect().top+40);if(pops===4)document.querySelector('#s1 .nx').style.display='inline-block'};bl.appendChild(b)});
+
+/* candle */
+document.getElementById('blow').onclick=function(){document.getElementById('fire').classList.add('off');this.style.display='none';document.getElementById('bw').textContent='Your wish is made! 🤲✨';document.querySelector('#s2 .nx').style.display='inline-block';burst(140,W/2,H/2)};
+
+/* bouquet */
+var bb=['You are so special 🌸','Keep smiling always 😊','May Allah keep you happy 🤲','Happy Birthday Eman 💖','Your smile is lovely ✨','May success follow you 🏆'],bp=[[0,2],[56,10],[2,38],[52,46],[4,76],[50,84]],bq=document.getElementById('bq');
+bb.forEach(function(s,i){var d=document.createElement('div');d.className='bub';d.textContent=s;d.style.cssText='left:'+bp[i][0]+'%;top:'+bp[i][1]+'%;animation-delay:'+(i*.5)+'s,'+(i*.5)+'s';bq.appendChild(d)});
+
+/* moments */
+var SK='#f1c9a5',EM='#e0338a',SJ='#3a7bd5';
+function hd(x,y,h){return '<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+SK+'"/><path d="M'+(x-18)+' '+(y-1)+'a18 18 0 0 1 36 0q-18-11-36 0z" fill="'+h+'"/><circle cx="'+(x-6)+'" cy="'+(y+3)+'" r="1.8" fill="#4a2a3a"/><circle cx="'+(x+6)+'" cy="'+(y+3)+'" r="1.8" fill="#4a2a3a"/><path d="M'+(x-5)+' '+(y+10)+'q5 4 10 0" stroke="#c0505a" fill="none" stroke-width="1.6" stroke-linecap="round"/>'}
+function pr(x,k,sit){var e=k===0,h=e?'#3b2418':'#1f1a1a',sh=e?EM:SJ,pn=e?'#6b4a9c':'#2f3b52',y=sit?96:84,ty=y+16,th=sit?46:58,ly=ty+th-4;
+ return (e?'<rect x="'+(x-19)+'" y="'+(y-14)+'" width="38" height="56" rx="17" fill="'+h+'"/>':'')+'<path d="M'+(x-6)+' '+ly+'v'+(sit?30:34)+'M'+(x+6)+' '+ly+'v'+(sit?30:34)+'" stroke="'+pn+'" stroke-width="9" stroke-linecap="round"/><rect x="'+(x-15)+'" y="'+ty+'" width="30" height="'+th+'" rx="13" fill="'+sh+'"/>'+hd(x,y,h)}
+function ar(a,b,c,d,col){return '<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'" stroke-width="8" stroke-linecap="round"/>'}
+function tx(e,x,y,z){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="middle">'+e+'</text>'}
+function gr(c){return '<rect y="188" width="200" height="37" fill="'+c+'"/>'}
+function sv(bg,b){return '<svg viewBox="0 0 200 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="225" fill="'+bg+'"/>'+b+'</svg>'}
+var BN='<rect x="28" y="152" width="144" height="9" rx="4" fill="#9a6a4a"/><rect x="40" y="160" width="7" height="22" fill="#7a4f34"/><rect x="153" y="160" width="7" height="22" fill="#7a4f34"/>';
+var HUG=pr(86,0,0)+pr(116,1,0)+ar(98,118,124,128,EM)+ar(104,118,78,128,SJ);
+var SIT=pr(82,0,1)+pr(118,1,1)+ar(68,120,66,146,EM)+ar(132,120,134,146,SJ);
+var mc=[
+[sv('#ffd6e8',tx('💗',30,50,22)+tx('💕',172,70,20)+tx('💖',150,34,16)+gr('#ffb8d6')+HUG+tx('💗',101,58,18)),'A warm hug 🤗','#fff'],
+[sv('#ffe3c4','<circle cx="160" cy="42" r="20" fill="#ffb347"/>'+tx('☁️',50,50,26)+gr('#f7b98a')+BN+SIT),'Sitting together','#fff'],
+[sv('#e5dcff',tx('🎈',30,60,28)+tx('🎈',172,50,30)+gr('#cbbcf5')+pr(60,0,1)+pr(140,1,1)+'<rect x="40" y="152" width="120" height="9" rx="4" fill="#9a6a4a"/>'+tx('🎂',100,152,42)+ar(72,122,92,146,EM)+ar(128,122,108,146,SJ)),'Cake time 🍰','#fff'],
+[sv('#dff1ff',tx('🎈',40,50,34)+tx('🎈',100,38,30)+tx('🎈',162,55,34)+gr('#b8dcf5')+HUG),'Hugs and balloons','#fff'],
+[sv('#d8f5d0','<rect x="22" y="100" width="12" height="80" fill="#8a5a3a"/><circle cx="28" cy="78" r="34" fill="#6cc070"/>'+tx('🌸',160,60,20)+gr('#9be09a')+tx('🌷',170,208,22)+tx('🌼',20,210,20)+BN+pr(90,0,1)+pr(126,1,1)+ar(76,120,74,146,EM)+ar(140,120,142,146,SJ)),'Under the tree 🌳','#fff'],
+[sv('#fff0c2',tx('✨',34,50,22)+tx('✨',168,44,24)+gr('#ffd98a')+HUG+tx('🎁',100,208,34)),'Surprise! 🎁','#fff'],
+[sv('#1f2a5a',tx('🌙',160,46,34)+tx('✨',40,40,18)+tx('⭐',100,30,14)+tx('✨',70,70,14)+gr('#2e3b7a')+BN+SIT),'Under the stars ✨','#fff']
+],st=document.getElementById('st'),mi=0,cards=[];
+mc.forEach(function(c){var d=document.createElement('div');d.className='pc';d.innerHTML='<div class="im" style="background:'+c[2]+'">'+c[0]+'</div><b>'+c[1]+'</b>';d.onclick=function(){mi=(mi+1)%mc.length;lay()};var sx=null;d.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',function(e){if(sx!==null&&Math.abs(e.changedTouches[0].clientX-sx)>40){mi=(mi+1)%mc.length;lay();e.preventDefault()}sx=null});st.appendChild(d);cards.push(d)});
+function lay(){cards.forEach(function(d,i){var p=(i-mi+mc.length)%mc.length;d.style.transform='translateY('+p*9+'px) scale('+(1-p*.045)+') rotate('+(p%2?3:-3)*p/2+'deg)';d.style.zIndex=mc.length-p;d.style.opacity=p>2?0:1})}
+lay();
+
+/* letter */
+var msg="Dear Eman,\n\nHappy 20th birthday! 🎉\n\nYou are a truly kind and special person. May Allah bless you with good health, happiness and success.\n\nMay every one of your prayers be answered, and may every coming year be better than the last.\n\nKeep smiling always 🌸\n\n— Sher Jan",typed=0,lt=document.getElementById('lt');
+function typeLetter(){if(typed)return;typed=1;var i=0,iv=setInterval(function(){lt.textContent=msg.slice(0,++i);if(i>=msg.length){clearInterval(iv);document.querySelector('#s5 .nx').style.display='inline-block'}},45)}
+
+/* gift */
+document.getElementById('gf').onclick=function(){document.getElementById('g1').style.display='none';document.getElementById('fin').style.display='block';burst(220,W/2,H/3);setTimeout(function(){burst(160,W/3,H/2)},500);setTimeout(function(){burst(160,W*2/3,H/2)},900)};
+document.getElementById('rp').onclick=function(){location.reload()};
+</script>
+</body>
+</html>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#0f1b2e;--bg2:#243b63;--bg3:#5b3a7a;--text:#f4f7ff;--muted:#bcc8e2;--gold:#ffd98a;--card:rgba(255,255,255,.12);--line:rgba(255,255,255,.22)}
